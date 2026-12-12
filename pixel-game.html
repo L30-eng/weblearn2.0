@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebLearn: Code Dungeon | 8-Bit HTML RPG</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500;600;700&family=Poppins:wght@500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="pixel-game.css">
+</head>
+<body>
+    <!-- TOP WEBLEARN ARCADE HEADER -->
+    <header class="top-bar">
+        <div class="bar-left">
+            <a href="quiz-html-area.html" class="px-btn btn-navy btn-sm" title="Return ">
+                &lt; Return
+            </a>
+            <a href="quiz-html-quiz.html" class="brand-title">
+                <h2>Web<span>Learn</span></h2> // DUNGEON
+            </a>
+        </div>
+
+        <div class="bar-right">
+            <div class="record-pill" title="Best Score & Highest Floor Cleared">
+                <span>HI:<strong id="hiScoreDisplay">0</strong></span>
+                <span>|</span>
+                <span>MAX FL:<strong id="maxFloorDisplay">1</strong></span>
+            </div>
+            <button type="button" id="sfxBtn" class="px-btn btn-sky btn-sm">SFX: ON</button>
+            <button type="button" id="themeBtn" class="px-btn btn-orange btn-sm">DUNGEON</button>
+        </div>
+    </header>
+
+    <!-- MAIN RPG CONSOLE -->
+    <main class="console-shell">
+        <div class="dungeon-frame" id="dungeonFrame">
+            <!-- RPG HUD -->
+            <div class="rpg-hud">
+                <div class="hud-cluster">
+                    <div class="hearts-bar" id="heartsBar" aria-label="Hero Hearts"></div>
+                    <span class="stat-chip floor" id="floorHud">FLOOR 1 / 5</span>
+                </div>
+                <div class="hud-cluster">
+                    <span class="stat-chip combo" id="comboHud">COMBO x1</span>
+                    <span class="stat-chip gold" id="goldHud">GOLD: 100</span>
+                    <span class="stat-chip" id="scoreHud">XP: 0000</span>
+                </div>
+            </div>
+
+            <!-- ANIMATED PIXEL BATTLE STAGE -->
+            <div class="stage-container">
+                <canvas id="battleCanvas"></canvas>
+
+                <!-- Hero & Monster HP Bars -->
+                <div class="combat-bars-overlay">
+                    <div class="unit-status-card">
+                        <div class="unit-name">WEBKNIGHT (YOU)</div>
+                        <div class="hp-track">
+                            <div class="hp-fill" id="heroHpFill"></div>
+                        </div>
+                        <div class="unit-sub" id="heroHpText">HP: 3 / 3 HEARTS</div>
+                    </div>
+
+                    <div class="unit-status-card enemy">
+                        <div class="unit-name" id="monsterNameHud">BROKEN TAG SLIME</div>
+                        <div class="hp-track">
+                            <div class="hp-fill enemy" id="monsterHpFill"></div>
+                        </div>
+                        <div class="unit-sub" id="monsterHpText">MONSTER HP: 100 / 100</div>
+                    </div>
+                </div>
+
+                <!-- Active Power-Up Buffs -->
+                <div class="buffs-strip" id="buffsStrip"></div>
+            </div>
+
+            <!-- CODE-CRAFTING COMBAT WORKBENCH -->
+            <div class="combat-deck">
+                <div class="quest-prompt-box">
+                    <div class="prompt-header">
+                        <span class="lesson-tag-pill" id="lessonBadge">LESSON 1 &amp; 2</span>
+                        <span class="encounter-progress" id="encounterBadge">ENCOUNTER 1 OF 3</span>
+                    </div>
+                    <p class="mission-text" id="missionPrompt">
+                        Assemble the HTML code spell to defeat the monster!
+                    </p>
+                    <div class="hint-banner" id="hintBanner"></div>
+                </div>
+
+                <div class="spell-tray-label">
+                    <span>SPELL SLOT BAR (CLICK TOKEN TO REMOVE)</span>
+                    <span id="tokenCountLabel">0 / 0 TOKENS</span>
+                </div>
+                <div class="spell-slot-bar" id="spellSlotBar">
+                    <span class="slot-placeholder">Click code tokens below in the right order...</span>
+                </div>
+
+                <div class="token-bank-label">AVAILABLE CODE TOKENS (KEYS 1–9):</div>
+                <div class="token-pool" id="tokenPool"></div>
+
+                <div class="combat-actions">
+                    <div class="action-group-left">
+                        <button type="button" id="castSpellBtn" class="px-btn btn-green">
+                            CAST SPELL [ENTER]
+                        </button>
+                        <button type="button" id="undoTokenBtn" class="px-btn btn-navy">
+                            UNDO [BACKSPACE]
+                        </button>
+                        <button type="button" id="clearTokensBtn" class="px-btn btn-red">
+                            CLEAR
+                        </button>
+                    </div>
+                    <div class="action-group-right">
+                        <button type="button" id="hintScrollBtn" class="px-btn btn-gold">
+                            HINT SCROLL (50G)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Combat Feedback Strip -->
+                <div class="combat-feedback" id="combatFeedback">
+                    <div class="fb-head" id="fbHead">CRITICAL SPELL HIT!</div>
+                    <p class="fb-body" id="fbBody"></p>
+                    <div class="fb-code-ref" id="fbCodeRef" style="display: none;"></div>
+                    <button type="button" id="nextEncounterBtn" class="px-btn btn-sky">
+                        CONTINUE QUEST [SPACE]
+                    </button>
+                </div>
+            </div>
+
+            <!--  OVERLAY 1: TITLE & FLOOR SELECTION -->
+            <div class="modal-screen active" id="titleOverlay">
+                <h1 class="rpg-logo-title">WEBLEARN: CODE DUNGEON</h1>
+                <p class="rpg-lead">
+                    Craft valid HTML spells from shuffled code tokens to slay syntax monsters across
+                    5 dungeon floors covering WebLearn Lessons 1–23!
+                </p>
+
+                <div class="px-font" style="font-size: 10px; color: #facc15; margin-bottom: 10px;">
+                    CHOOSE STARTING DUNGEON FLOOR:
+                </div>
+
+                <div class="floor-select-grid" id="floorSelectGrid">
+                    <button type="button" class="floor-card-btn selected" data-floor="0">
+                        <div class="f-num">FLOOR 1</div>
+                        <div class="f-name">Structure &amp; Headings</div>
+                    </button>
+                    <button type="button" class="floor-card-btn" data-floor="1">
+                        <div class="f-num">FLOOR 2</div>
+                        <div class="f-name">Text &amp; Formatting</div>
+                    </button>
+                    <button type="button" class="floor-card-btn" data-floor="2">
+                        <div class="f-num">FLOOR 3</div>
+                        <div class="f-name">Links &amp; Media</div>
+                    </button>
+                    <button type="button" class="floor-card-btn" data-floor="3">
+                        <div class="f-num">FLOOR 4</div>
+                        <div class="f-name">Lists, Tables &amp; Forms</div>
+                    </button>
+                    <button type="button" class="floor-card-btn" data-floor="4">
+                        <div class="f-num">FLOOR 5 (BOSS)</div>
+                        <div class="f-name">Attributes, Class &amp; Id</div>
+                    </button>
+                </div>
+
+                <button type="button" id="startQuestBtn" class="px-btn btn-orange" style="font-size: 13px; padding: 15px 24px;">
+                    &gt; ENTER CODE DUNGEON &lt;
+                </button>
+            </div>
+
+            <!--  OVERLAY 2: FLOOR MERCHANT SHOP (BETWEEN FLOORS) -->
+            <div class="modal-screen" id="shopOverlay">
+                <div class="px-font" style="font-size: 11px; color: #22c55e; margin-bottom: 8px;">
+                    FLOOR CLEARED!
+                </div>
+                <h2 class="rpg-logo-title" style="font-size: 20px;">DUNGEON MERCHANT</h2>
+                <p class="rpg-lead" id="shopGoldText">
+                    Spend your hard-earned Gold before descending to the next floor!
+                </p>
+
+                <div class="shop-grid">
+                    <div class="shop-item-card">
+                        <div class="shop-item-title">HEART POTION (+1 HP)</div>
+                        <div class="shop-item-desc">Restores 1 lost Heart (up to 4 max hearts).</div>
+                        <button type="button" id="buyPotionBtn" class="px-btn btn-green">
+                            BUY (80 GOLD)
+                        </button>
+                    </div>
+
+                    <div class="shop-item-card">
+                        <div class="shop-item-title">SHIELD OF HINT</div>
+                        <div class="shop-item-desc">Grants 2 FREE Hint Scrolls for tricky code spells.</div>
+                        <button type="button" id="buyHintShieldBtn" class="px-btn btn-sky">
+                            BUY (70 GOLD)
+                        </button>
+                    </div>
+
+                    <div class="shop-item-card">
+                        <div class="shop-item-title">FLAME SWORD (2X DMG)</div>
+                        <div class="shop-item-desc">Doubles Combo XP &amp; Gold rewards for the rest of the run!</div>
+                        <button type="button" id="buyFlameSwordBtn" class="px-btn btn-orange">
+                            BUY (120 GOLD)
+                        </button>
+                    </div>
+                </div>
+
+                <button type="button" id="nextFloorBtn" class="px-btn btn-gold" style="font-size: 12px; padding: 14px 22px;">
+                    DESCEND TO NEXT FLOOR &gt;&gt;
+                </button>
+            </div>
+
+            <!-- OVERLAY 3: VICTORY / GAME OVER & SPELLBOOK REVIEW -->
+            <div class="modal-screen" id="endOverlay">
+                <h2 class="rpg-logo-title" id="endHeadline">QUEST COMPLETE!</h2>
+                <p class="rpg-lead" id="endSummaryText"></p>
+
+                <div class="summary-grid">
+                    <div class="summary-stat">
+                        <div class="big" id="endXpVal">0</div>
+                        <div class="lbl">TOTAL XP SCORE</div>
+                    </div>
+                    <div class="summary-stat">
+                        <div class="big" id="endFloorVal">1</div>
+                        <div class="lbl">FLOOR REACHED</div>
+                    </div>
+                    <div class="summary-stat">
+                        <div class="big" id="endAccuracyVal">0%</div>
+                        <div class="lbl">SPELL ACCURACY</div>
+                    </div>
+                </div>
+
+                <div class="spellbook-box" id="spellbookBox">
+                    <div class="spellbook-title">CODE SPELLBOOK REVIEW (MISSED SPELLS):</div>
+                    <div class="spellbook-list" id="spellbookList"></div>
+                </div>
+
+                <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
+                    <button type="button" id="restartRunBtn" class="px-btn btn-green">
+                        PLAY AGAIN
+                    </button>
+                    <button type="button" id="backTitleBtn" class="px-btn btn-sky">
+                        SELECT FLOOR
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="pixel-game.js"></script>
+       
+</body>
+</html>

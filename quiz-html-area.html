@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Quiz Modes | WebLearn</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="quiz-html-area.css">
+</head>
+<body>
+    <header class="top-header">
+        <a href="index.html" class="brand">
+            <h2>Web<span>Learn</span></h2>
+        </a>
+        <nav class="head-links" aria-label="Primary Navigation">
+            <a href="index.html">Home</a>
+            <a href="courses.html">Course</a>
+            <a href="quizzez.html" class="active">Quizzes</a>
+            <a href="practice-html-css-js.html">Practice</a>
+            <a href="about-us.html">About Us</a>
+        </nav>
+    </header>
+
+    <main class="quiz-main">
+        <div class="page-top-bar">
+            <a href="quizzez.html" class="btn-back-hub">
+                <i class="fa-solid fa-arrow-left"></i> Back to Quiz Hub
+            </a>
+            <span class="area-badge">HTML QUIZ AREA</span>
+        </div>
+
+        <section class="mode-chooser-section" aria-label="Choose HTML Mode">
+           <div class="mode-cards-grid">
+                <!-- Mode 1: Quiz (Always Open) -->
+                <a href="quiz-html-quiz.html" class="mode-card" id="card-quiz">
+                    <div class="mode-card-icon quiz-icon">
+                        <i class="fa-solid fa-list-check"></i>
+                    </div>
+                    <span class="mode-card-tag">Mode 1 • <span id="quiz-progress-text">0 Quizzes Done</span></span>
+                    <h2>Quiz</h2>
+                    <p>Answer multiple-choice questions per HTML lesson.</p>
+                </a>
+
+                <!-- Mode 2: Identify the Error (Needs 10 Quizzes) -->
+                <a href="quiz-html-identify.html" class="mode-card lockable-card" id="card-identify" data-required-quizzes="10">
+                    <div class="mode-card-icon challenge-icon">
+                        <i class="fa-solid fa-bug"></i>
+                    </div>
+                    <span class="mode-card-tag">Mode 2 • <span class="status-label">Locked</span></span>
+                    <h2>Identify the Error</h2>
+                    <p>Spot syntax bugs and tag mistakes in HTML code snippets.</p>
+                </a>
+
+                <!-- Mode 3: Fill in the Blank (Needs 15 Quizzes) -->
+                <a href="quiz-html-blank.html" class="mode-card lockable-card" id="card-blank" data-required-quizzes="15">
+                    <div class="mode-card-icon fill-icon">
+                        <i class="fa-solid fa-code"></i>
+                    </div>
+                    <span class="mode-card-tag">Mode 3 • <span class="status-label">Locked</span></span>
+                    <h2>Fill in the Blank</h2>
+                    <p>Complete missing HTML tags, attributes, or values.</p>
+                </a>
+
+                <!-- Mode 4: Memory Game (Needs All 3 Modes Completed) -->
+                <a href="memory-game.html" class="mode-card game-card" id="card-memory">
+                    <div class="mode-card-icon fill-icon">
+                        <i class="fa-solid fa-book"></i>
+                    </div>
+                    <span class="mode-card-tag">Mode 4 • <span class="status-label">Locked</span></span>
+                    <h2>Memory Game</h2>
+                    <p>Match HTML elements with their correct definitions.</p>
+                </a>
+
+                <!-- Mode 5: Pixel Game (Needs All 3 Modes Completed) -->
+                <a href="pixel-game.html" class="mode-card game-card" id="card-pixel">
+                    <div class="mode-card-icon fill-icon">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <span class="mode-card-tag">Mode 5 • <span class="status-label">Locked</span></span>
+                    <h2>Pixel Game</h2>
+                    <p>Engage in a fun pixel art challenge with HTML concepts.</p>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pixel Scene Footer -->
+    <footer class="pixel-footer" aria-label="Footer">
+        <div class="pixel-footer-scene" aria-hidden="true">
+            <div class="pixel-sky"></div>
+
+            <div class="pixel-birds-layer">
+                <div class="pixel-bird bird-a"></div>
+                <div class="pixel-bird bird-b"></div>
+                <div class="pixel-bird bird-c"></div>
+            </div>
+
+            <div class="pixel-meadow">
+                <div class="bg-tree t1"></div>
+                <div class="bg-tree t2"></div>
+                <div class="bg-tree t3"></div>
+                <div class="bg-tree t4"></div>
+                <div class="bg-tree t5"></div>
+
+                <div class="bg-road"></div>
+
+                <div class="bg-prop stump p-stump-1"></div>
+                <div class="bg-prop rock p-rock-1"></div>
+                <div class="bg-prop mushroom p-mush-1"></div>
+                <div class="bg-prop stump p-stump-2"></div>
+                <div class="bg-prop mushroom p-mush-2"></div>
+                <div class="bg-prop rock p-rock-2"></div>
+                <div class="bg-chest"></div>
+            </div>
+        </div>
+
+        <div class="pixel-footer-content">
+            <p class="footer-copy">&copy; 2027 WebLearn. Created By BTLED-ICT students. </p>
+        </div>
+    </footer>
+    <script>
+
+    document.addEventListener('DOMContentLoaded', () => {
+    const quizCount = parseInt(localStorage.getItem('weblearn_html_quiz_completed_count') || '0', 10);
+    const identifyDone = localStorage.getItem('weblearn_html_identify_done') === 'true';
+    const blankDone = localStorage.getItem('weblearn_html_blank_done') === 'true';
+
+    // Update Mode 1 counter label
+    const quizProgressEl = document.getElementById('quiz-progress-text');
+    if (quizProgressEl) {
+        quizProgressEl.textContent = `${quizCount} Quiz${quizCount === 1 ? '' : 'zes'} Done`;
+    }
+
+    // Lock Mode 2 (10 quizzes) and Mode 3 (15 quizzes)
+    const lockableCards = document.querySelectorAll('.lockable-card');
+    lockableCards.forEach((card) => {
+        const required = parseInt(card.getAttribute('data-required-quizzes') || '10', 10);
+        const statusEl = card.querySelector('.status-label');
+        const unlocked = quizCount >= required;
+
+        if (!unlocked) {
+            const remaining = required - quizCount;
+            card.classList.add('is-locked');
+            card.setAttribute('aria-disabled', 'true');
+            if (statusEl) {
+                statusEl.textContent = `Locked (${quizCount}/${required} Quizzes)`;
+            }
+
+            card.addEventListener('click', (e) => {
+                e.preventDefault();
+                alert(
+                    `Kailangan mo muna ng ${required} completed quizzes para ma-unlock ang "${card.querySelector('h2').textContent}"!\n` +
+                    `Current progress: ${quizCount}/${required} (${remaining} pa ang kailangan).`
+                );
+            });
+        } else {
+            card.classList.remove('is-locked');
+            card.removeAttribute('aria-disabled');
+            if (statusEl) {
+                statusEl.textContent = `Unlocked (${quizCount}/${required})`;
+            }
+        }
+    });
+
+    // Lock Games until all 3 modes (Quiz >= 1, Identify done, Fill in the Blank done) are completed
+    const allThreeModesDone = quizCount >= 1 && identifyDone && blankDone;
+    const completedModesCount = [quizCount >= 1, identifyDone, blankDone].filter(Boolean).length;
+
+    const gameCards = document.querySelectorAll('.game-card');
+    gameCards.forEach((card) => {
+        const statusEl = card.querySelector('.status-label');
+
+        if (!allThreeModesDone) {
+            card.classList.add('is-locked');
+            card.setAttribute('aria-disabled', 'true');
+            if (statusEl) {
+                statusEl.textContent = `Locked (${completedModesCount}/30 Modes Done)`;
+            }
+
+            card.addEventListener('click', (e) => {
+                e.preventDefault();
+                alert(
+                    `Tapusin muna ang lahat ng 30 quiz modes bago maglaro!\n` +
+                    `• Quiz: ${quizCount >= 1 ? `Done (${quizCount})` : 'Pending'}\n` +
+                    `• Identify the Error: ${identifyDone ? 'Done' : 'Locked / Pending'}\n` +
+                    `• Fill in the Blank: ${blankDone ? 'Done' : 'Locked / Pending'}`
+                );
+            });
+        } else {
+            card.classList.remove('is-locked');
+            card.removeAttribute('aria-disabled');
+            if (statusEl) {
+                statusEl.textContent = 'Unlocked';
+            }
+        }
+    });
+});
+</script>
+</body>
+</html>

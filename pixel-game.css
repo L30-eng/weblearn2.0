@@ -1,0 +1,803 @@
+/* THEME VARIABLES (DARK DUNGEON & LIGHT OVERWORLD) */
+        :root {
+            --bg-outer: #09111e;
+            --bg-pattern: rgba(56, 189, 248, 0.08);
+            --panel-bg: #101d30;
+            --panel-card: #16263e;
+            --panel-inset: #0b1524;
+            --border-main: #38bdf8;
+            --border-sub: #2a4365;
+            --shadow-px: #040811;
+            --text-main: #f8fafc;
+            --text-muted: #cbd5e1;
+            --accent-orange: #ea580c;
+            --accent-orange-hi: #fb923c;
+            --accent-sky: #38bdf8;
+            --accent-gold: #facc15;
+            --accent-green: #22c55e;
+            --accent-red: #ef4444;
+            --token-bg: #1e3250;
+            --token-border: #38bdf8;
+            --token-text: #fde047;
+            --slot-bg: #070d17;
+        }
+
+        body.overworld-theme {
+            --bg-outer: #7dd3fc;
+            --bg-pattern: rgba(16, 29, 48, 0.07);
+            --panel-bg: #ffffff;
+            --panel-card: #f1f5f9;
+            --panel-inset: #e2e8f0;
+            --border-main: #101d30;
+            --border-sub: #94a3b8;
+            --shadow-px: #101d30;
+            --text-main: #101d30;
+            --text-muted: #334155;
+            --token-bg: #101d30;
+            --token-border: #ea580c;
+            --token-text: #38bdf8;
+            --slot-bg: #101d30;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            border-radius: 0 !important; /* Strict crisp pixel edges */
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-outer);
+            background-image:
+                linear-gradient(to right, var(--bg-pattern) 2px, transparent 2px),
+                linear-gradient(to bottom, var(--bg-pattern) 2px, transparent 2px);
+            background-size: 32px 32px;
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .px-font {
+            font-family: 'Press Start 2P', monospace;
+            line-height: 1.5;
+        }
+
+        .code-font {
+            font-family: 'Fira Code', monospace;
+        }
+
+        /* =========================================================
+           PIXEL BORDERS & BUTTONS
+        ========================================================= */
+        .px-btn {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 11px;
+            padding: 11px 14px;
+            border: 3px solid var(--shadow-px);
+            box-shadow: inset -3px -3px 0 rgba(0, 0, 0, 0.28),
+                        inset 3px 3px 0 rgba(255, 255, 255, 0.22),
+                        4px 4px 0 var(--shadow-px);
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: #ffffff;
+            transition: transform 0.06s steps(2);
+        }
+
+        .px-btn:hover:not(:disabled) {
+            filter: brightness(1.08);
+        }
+
+        .px-btn:active:not(:disabled) {
+            transform: translate(3px, 3px);
+            box-shadow: inset -2px -2px 0 rgba(0, 0, 0, 0.28), 1px 1px 0 var(--shadow-px);
+        }
+
+        .px-btn:disabled {
+            opacity: 0.48;
+            cursor: not-allowed;
+        }
+
+        .btn-navy { background: #1e3a5f; }
+        .btn-sky { background: #0284c7; }
+        .btn-orange { background: #ea580c; }
+        .btn-green { background: #15803d; }
+        .btn-red { background: #b91c1c; }
+        .btn-gold { background: #b45309; }
+
+        /* =========================================================
+           TOP WEBLEARN HEADER BAR
+        ========================================================= */
+        .top-bar {
+            background: #101d30;
+            border-bottom: 4px solid #38bdf8;
+            padding: 10px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            color: #ffffff;
+            z-index: 50;
+        }
+
+        .bar-left, .bar-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .brand-title {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 13px;
+            color: #ffffff;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .brand-title span {
+            color: #38bdf8;
+        }
+
+        .record-pill {
+            background: #09111e;
+            border: 3px solid #facc15;
+            padding: 6px 10px;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 10px;
+            color: #facc15;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-sm {
+            font-size: 10px;
+            padding: 8px 10px;
+        }
+
+        /* =========================================================
+           MAIN DUNGEON CONSOLE WRAPPER
+        ========================================================= */
+        .console-shell {
+            flex: 1;
+            width: 100%;
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 14px 12px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .dungeon-frame {
+            background: var(--panel-bg);
+            border: 4px solid var(--border-main);
+            box-shadow: 8px 8px 0 var(--shadow-px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* HUD Top Bar */
+        .rpg-hud {
+            background: #0b1524;
+            color: #ffffff;
+            border-bottom: 4px solid var(--border-main);
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .hud-cluster {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .hearts-bar {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .heart-svg {
+            width: 24px;
+            height: 22px;
+            transition: transform 0.15s steps(2);
+        }
+
+        .heart-svg.empty {
+            opacity: 0.3;
+            filter: grayscale(100%);
+        }
+
+        .stat-chip {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 10px;
+            padding: 6px 10px;
+            background: #16263e;
+            border: 2px solid #38bdf8;
+            color: #bae6fd;
+        }
+
+        .stat-chip.floor {
+            border-color: #fb923c;
+            color: #fdba74;
+        }
+
+        .stat-chip.gold {
+            border-color: #facc15;
+            color: #fef08a;
+        }
+
+        .stat-chip.combo {
+            border-color: #22c55e;
+            color: #86efac;
+        }
+
+        /* =========================================================
+           HTML5 PIXEL BATTLE CANVAS STAGE
+        ========================================================= */
+        .stage-container {
+            position: relative;
+            width: 100%;
+            background: #09111e;
+            border-bottom: 4px solid var(--border-main);
+        }
+
+        #battleCanvas {
+            display: block;
+            width: 100%;
+            height: 240px;
+            image-rendering: pixelated;
+        }
+
+        /* Enemy & Hero HP Bars overlaid cleanly at top of canvas */
+        .combat-bars-overlay {
+            position: absolute;
+            top: 10px;
+            left: 12px;
+            right: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            pointer-events: none;
+        }
+
+        .unit-status-card {
+            background: rgba(9, 17, 30, 0.88);
+            border: 3px solid #38bdf8;
+            padding: 8px 10px;
+            min-width: 185px;
+            max-width: 47%;
+            color: #ffffff;
+        }
+
+        .unit-status-card.enemy {
+            border-color: #ea580c;
+            text-align: right;
+        }
+
+        .unit-name {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 9.5px;
+            margin-bottom: 6px;
+            color: #f8fafc;
+            line-height: 1.4;
+        }
+
+        .unit-status-card.enemy .unit-name {
+            color: #fdba74;
+        }
+
+        .hp-track {
+            width: 100%;
+            height: 12px;
+            background: #1e293b;
+            border: 2px solid #000000;
+            overflow: hidden;
+        }
+
+        .hp-fill {
+            height: 100%;
+            width: 100%;
+            background: #22c55e;
+            transition: width 0.25s steps(6);
+        }
+
+        .hp-fill.enemy {
+            background: #ef4444;
+        }
+
+        .unit-sub {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 8px;
+            color: #94a3b8;
+            margin-top: 5px;
+        }
+
+        /* Active Buff Badges */
+        .buffs-strip {
+            position: absolute;
+            bottom: 8px;
+            left: 12px;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            pointer-events: none;
+        }
+
+        .buff-tag {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 8px;
+            padding: 4px 8px;
+            background: rgba(16, 29, 48, 0.92);
+            border: 2px solid #facc15;
+            color: #facc15;
+        }
+
+        /* =========================================================
+           CODE-CRAFTING COMBAT WORKBENCH
+        ========================================================= */
+        .combat-deck {
+            padding: 16px;
+            background: var(--panel-bg);
+        }
+
+        .quest-prompt-box {
+            background: var(--panel-card);
+            border: 3px solid var(--border-sub);
+            padding: 12px 14px;
+            margin-bottom: 14px;
+        }
+
+        .prompt-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .lesson-tag-pill {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 9px;
+            padding: 4px 9px;
+            background: #ea580c;
+            color: #ffffff;
+        }
+
+        .encounter-progress {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 9px;
+            color: var(--accent-sky);
+        }
+
+        body.overworld-theme .encounter-progress {
+            color: #0284c7;
+        }
+
+        .mission-text {
+            font-size: 16.5px;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.45;
+        }
+
+        .hint-banner {
+            margin-top: 8px;
+            padding: 8px 10px;
+            background: rgba(250, 204, 21, 0.14);
+            border-left: 4px solid #facc15;
+            font-size: 14px;
+            font-weight: 600;
+            color: #facc15;
+            display: none;
+        }
+
+        body.overworld-theme .hint-banner {
+            background: #fef9c3;
+            color: #854d0e;
+        }
+
+        /* Spell Slot Assembly Tray */
+        .spell-tray-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 9.5px;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .spell-slot-bar {
+            min-height: 68px;
+            background: var(--slot-bg);
+            border: 3px solid var(--border-main);
+            box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.45);
+            padding: 10px 12px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .slot-placeholder {
+            font-family: 'Fira Code', monospace;
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        .assembled-token {
+            font-family: 'Fira Code', monospace;
+            font-size: 16px;
+            font-weight: 700;
+            padding: 8px 12px;
+            background: #0284c7;
+            color: #ffffff;
+            border: 3px solid #bae6fd;
+            box-shadow: 3px 3px 0 #000000;
+            cursor: pointer;
+            transition: transform 0.08s steps(2);
+        }
+
+        .assembled-token:hover {
+            background: #ef4444;
+            border-color: #fecaca;
+        }
+
+        /* Shuffled Token Bank */
+        .token-bank-label {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 9.5px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .token-pool {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 16px;
+            min-height: 54px;
+        }
+
+        .code-token-btn {
+            font-family: 'Fira Code', monospace;
+            font-size: 16px;
+            font-weight: 700;
+            padding: 10px 14px;
+            background: var(--token-bg);
+            color: var(--token-text);
+            border: 3px solid var(--token-border);
+            box-shadow: 4px 4px 0 var(--shadow-px);
+            cursor: pointer;
+            transition: transform 0.06s steps(2);
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .code-token-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            filter: brightness(1.12);
+        }
+
+        .code-token-btn:active:not(:disabled) {
+            transform: translate(3px, 3px);
+            box-shadow: 1px 1px 0 var(--shadow-px);
+        }
+
+        .code-token-btn:disabled {
+            opacity: 0.28;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .token-hotkey {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 8px;
+            padding: 2px 5px;
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+        }
+
+        /* Combat Action Buttons */
+        .combat-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .action-group-left, .action-group-right {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        /* Battle Log / Feedback Strip */
+        .combat-feedback {
+            margin-top: 14px;
+            padding: 12px 14px;
+            border: 3px solid #38bdf8;
+            background: var(--panel-inset);
+            display: none;
+        }
+
+        .combat-feedback.show {
+            display: block;
+        }
+
+        .combat-feedback.win {
+            border-color: #22c55e;
+        }
+
+        .combat-feedback.fail {
+            border-color: #ef4444;
+        }
+
+        .fb-head {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 11px;
+            margin-bottom: 6px;
+        }
+
+        .fb-head.win { color: #22c55e; }
+        .fb-head.fail { color: #ef4444; }
+
+        .fb-body {
+            font-size: 15px;
+            line-height: 1.5;
+            color: var(--text-main);
+            margin-bottom: 10px;
+        }
+
+        .fb-code-ref {
+            font-family: 'Fira Code', monospace;
+            font-size: 14.5px;
+            font-weight: 600;
+            background: #09111e;
+            color: #fde047;
+            padding: 8px 12px;
+            border: 2px solid #334155;
+            margin-bottom: 10px;
+            overflow-x: auto;
+        }
+
+        /* =========================================================
+           OVERLAY SCREENS (TITLE, MERCHANT SHOP, SUMMARY)
+        ========================================================= */
+        .modal-screen {
+            position: absolute;
+            inset: 0;
+            background: rgba(9, 17, 30, 0.97);
+            color: #f8fafc;
+            z-index: 40;
+            padding: 22px 18px;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow-y: auto;
+        }
+
+        .modal-screen.active {
+            display: flex;
+        }
+
+        .rpg-logo-title {
+            font-family: 'Press Start 2P', monospace;
+            font-size: clamp(18px, 3.4vw, 28px);
+            color: #38bdf8;
+            text-shadow: 4px 4px 0 #ea580c;
+            margin-bottom: 10px;
+        }
+
+        .rpg-lead {
+            font-size: 16px;
+            color: #cbd5e1;
+            max-width: 660px;
+            line-height: 1.55;
+            margin-bottom: 18px;
+        }
+
+        .floor-select-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+            gap: 10px;
+            width: 100%;
+            max-width: 820px;
+            margin-bottom: 20px;
+        }
+
+        .floor-card-btn {
+            background: #16263e;
+            border: 3px solid #38bdf8;
+            padding: 12px 10px;
+            color: #ffffff;
+            text-align: left;
+            cursor: pointer;
+            transition: transform 0.08s steps(2);
+        }
+
+        .floor-card-btn:hover {
+            border-color: #fb923c;
+            transform: translateY(-2px);
+        }
+
+        .floor-card-btn.selected {
+            background: #ea580c;
+            border-color: #facc15;
+        }
+
+        .floor-card-btn .f-num {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 9px;
+            color: #facc15;
+            margin-bottom: 5px;
+        }
+
+        .floor-card-btn .f-name {
+            font-size: 13.5px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        /* Merchant Shop Grid */
+        .shop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            width: 100%;
+            max-width: 780px;
+            margin: 16px 0 22px;
+        }
+
+        .shop-item-card {
+            background: #16263e;
+            border: 3px solid #38bdf8;
+            padding: 16px 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .shop-item-title {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 11px;
+            color: #facc15;
+            line-height: 1.4;
+        }
+
+        .shop-item-desc {
+            font-size: 14px;
+            color: #cbd5e1;
+            line-height: 1.4;
+        }
+
+        /* Summary Screen */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            width: 100%;
+            max-width: 680px;
+            margin: 14px 0 18px;
+        }
+
+        .summary-stat {
+            background: #16263e;
+            border: 3px solid #38bdf8;
+            padding: 12px 8px;
+        }
+
+        .summary-stat .big {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 16px;
+            color: #facc15;
+            margin-bottom: 5px;
+        }
+
+        .summary-stat .lbl {
+            font-size: 13px;
+            color: #cbd5e1;
+            font-weight: 600;
+        }
+
+        .spellbook-box {
+            width: 100%;
+            max-width: 760px;
+            text-align: left;
+            margin-bottom: 18px;
+        }
+
+        .spellbook-title {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 11px;
+            color: #fb923c;
+            margin-bottom: 8px;
+        }
+
+        .spellbook-list {
+            max-height: 195px;
+            overflow-y: auto;
+            background: #0b1524;
+            border: 3px solid #334155;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .spell-entry {
+            border-bottom: 2px dashed #1e293b;
+            padding-bottom: 8px;
+        }
+
+        .spell-entry:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .spell-entry-head {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #f87171;
+        }
+
+        .spell-entry-code {
+            font-family: 'Fira Code', monospace;
+            font-size: 14px;
+            color: #fde047;
+            background: #101d30;
+            padding: 6px 8px;
+            margin: 5px 0;
+            overflow-x: auto;
+        }
+
+        .spell-entry-note {
+            font-size: 13.5px;
+            color: #86efac;
+        }
+
+        @keyframes screenShake {
+            0%, 100% { transform: translate(0, 0); }
+            25% { transform: translate(-7px, 3px); }
+            50% { transform: translate(7px, -3px); }
+            75% { transform: translate(-5px, -2px); }
+        }
+
+        .shake-now {
+            animation: screenShake 0.28s steps(2);
+        }
+
+        @media (max-width: 640px) {
+            #battleCanvas { height: 205px; }
+            .unit-status-card { min-width: 145px; padding: 6px 8px; }
+            .unit-name { font-size: 8px; }
+            .summary-grid { grid-template-columns: 1fr; }
+            .code-token-btn, .assembled-token { font-size: 14px; padding: 8px 10px; }
+        }
+    

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Quiz (Lessons 1–23) | WebLearn</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="quiz-html-quiz.css">
+</head>
+<body>
+    <header class="top-header">
+        <a href="index.html" class="brand">
+            <h2>Web<span>Learn</span></h2>
+        </a>
+        <nav class="head-links">
+            <a href="index.html">Home</a>
+            <a href="courses.html">Course</a>
+            <a href="quizzez.html" class="active">Quizzes</a>
+            <a href="practice-html-css-js.html">Practice</a>
+            <a href="about-us.html">About Us</a>
+        </nav>
+    </header>
+
+    <div class="quiz-workspace">
+        <!-- Sidebar: Lessons 1 to 23 -->
+        <aside class="lessons-sidebar" aria-label="HTML Lessons 1 to 23">
+            <div class="sidebar-top">
+                <a href="quiz-html-area.html" class="btn-back">
+                    <i class="fa-solid fa-arrow-left"></i> Return
+                </a>
+                <span class="lesson-count-tag">23 Lessons</span>
+            </div>
+            <h2 class="sidebar-title">HTML Lessons</h2>
+            <ul id="lessonSidebarList" class="lesson-nav-list"></ul>
+        </aside>
+
+        <!-- Main Quiz Area -->
+        <main class="quiz-main">
+            <div class="top-action-bar">
+                <a href="quiz-html-area.html" id="backToModesLink" class="btn-mode-switch">
+                    <i class="fa-solid fa-layer-group"></i> Choose Mode (Quiz / Error / Fill)
+                </a>
+            </div>
+
+            <section id="modeQuizPanel" class="mode-panel active">
+                <div class="lesson-quiz-box" id="lessonQuizBox">
+                    <div class="quiz-header">
+                        <div>
+                            <span class="quiz-badge" id="quizTopicLabel">TOPIC 1 QUIZ</span>
+                            <h1 id="quizTitle">First Introduction to HTML Quiz</h1>
+                            <p id="quizSubtitle">Pick an answer for each question. Each wrong answer costs 1 heart (3 hearts total).</p>
+                        </div>
+                        <div class="quiz-status-group">
+                            <span class="quiz-progress-badge" id="quizProgressBadge">Lesson 1 of 23</span>
+                            <div class="hearts-container" id="quizHeartsDisplay" aria-label="3 hearts remaining"></div>
+                            <div class="quiz-score-pill" id="quizScoreDisplay">Score: 0 / 0</div>
+                        </div>
+                    </div>
+
+                    <div id="quizQuestionsContainer" class="quiz-questions-list"></div>
+
+                    <div class="quiz-actions">
+                        <button type="button" id="submitQuizBtn" class="btn-submit-quiz">Submit Quiz</button>
+                        <button type="button" id="retryQuizBtn" class="btn-retry-quiz">Reset / Try Again</button>
+                    </div>
+
+                    <div id="quizResultSummary" class="quiz-result-summary" style="display: none;"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="quiz-html-quiz.js"></script>
+</body>
+</html>

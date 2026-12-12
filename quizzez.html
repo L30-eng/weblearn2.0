@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quizzes | WebLearn</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="quizzez.css">
+</head>
+<body>
+    <header class="top-header">
+        <a href="index.html" class="brand">
+            <img src="logo.png" alt="WebLearn Logo" class="brand-logo">
+            <h2>Web<span>Learn</span></h2>
+        </a>
+        <nav class="head-links">
+            <a href="index.html">Home</a>
+            <a href="courses.html">Course</a>
+            <a href="quizzez.html" class="active">Quizzes</a>
+            <a href="practice-html-css-js.html">Practice</a>
+            <a href="about-us.html">About Us</a>
+        </nav>
+    </header>
+
+    <main class="quiz-stage">
+        <!-- Pixel Background Scene with Animated Birds -->
+        <div class="pixel-bg-scene" aria-hidden="true">
+            <div class="pixel-sky"></div>
+
+            <div class="pixel-birds-layer">
+                <div class="pixel-bird bird-a"></div>
+                <div class="pixel-bird bird-b"></div>
+                <div class="pixel-bird bird-c"></div>
+            </div>
+
+            <div class="pixel-meadow">
+                <div class="bg-tree t1"></div>
+                <div class="bg-tree t2"></div>
+                <div class="bg-tree t3"></div>
+                <div class="bg-tree t4"></div>
+                <div class="bg-tree t5"></div>
+
+                <div class="bg-road"></div>
+
+                <div class="bg-prop stump p-stump-1"></div>
+                <div class="bg-prop rock p-rock-1"></div>
+                <div class="bg-prop mushroom p-mush-1"></div>
+                <div class="bg-prop stump p-stump-2"></div>
+                <div class="bg-prop mushroom p-mush-2"></div>
+                <div class="bg-prop rock p-rock-2"></div>
+                <div class="bg-chest"></div>
+            </div>
+        </div>
+        <div class="quiz-stage-header">
+            <h1>Choose a Quiz Track</h1>
+            <p>Select a language below to test your coding skills.</p>
+        </div>
+        <!-- Quiz Boxes (div) in Front -->
+        <div class="quiz-columns" aria-label="Choose Quiz Track">
+            <div class="quiz-box box-html" data-watermark="HTML">
+                <div class="box-icon-wrap">
+                    <i class="fa-brands fa-html5"></i>
+                </div>
+                <h2>HTML</h2>
+                <p>Test your knowledge on structure, elements, attributes, formatting, tables, forms, and media across 23 topics.</p>
+                <a href="quiz-html-area.html" class="pill-btn">Start Quiz</a>
+            </div>
+
+            <div class="quiz-box box-css" data-watermark="CSS">
+                <div class="box-icon-wrap">
+                    <i class="fa-brands fa-css3-alt"></i>
+                </div>
+                <h2>CSS</h2>
+                <p>Practice selectors, colors, box model, flexbox, grid layouts, and responsive styling for web pages.</p>
+                <a href="quiz-css.html" class="pill-btn">Start Quiz</a>
+            </div>
+
+            <div class="quiz-box box-js" data-watermark="JS">
+                <div class="box-icon-wrap">
+                    <i class="fa-brands fa-js"></i>
+                </div>
+                <h2>JAVASCRIPT</h2>
+                <p>Challenge yourself with variables, functions, conditions, loops, and interactive browser logic.</p>
+                <a href="quiz-js.html" class="pill-btn">Start Quiz</a>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tag & Error Spotter | WebLearn Mini-Game</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="memory-game.css">
+</head>
+<body>
+    <!-- Top Header matching WebLearn -->
+    <header class="top-header">
+        <a href="quiz-html-quiz.html" class="brand">
+            <h2>Web<span>Learn</span></h2>
+            <span class="brand-tag">Mini-Game</span>
+        </a>
+        <div class="header-stats">
+            <div class="high-score-pill" id="headerHighScore">
+                <i class="fa-solid fa-trophy"></i>
+                <span>Best Score: <strong id="bestScoreValue">0</strong></span>
+            </div>
+        </div>
+        <div class="back_btn">
+            <a href="quiz-html-area.html" class="btn-back">
+                <i class="fa-solid fa-arrow-left"></i> Return 
+            </a>
+        </div>
+    </header>
+
+    <main class="game-wrapper">
+        <div class="game-card" id="gameCard">
+            <!-- SCREEN 1: START & CATEGORY SELECT -->
+            <section id="startScreen" class="screen active">
+                <div class="start-hero">
+                    <span class="game-badge">
+                        <i class="fa-solid fa-bug"></i> HTML CODE CHALLENGE
+                    </span>
+                    <h1>Tag &amp; Error Spotter</h1>
+                    <p>
+                        Inspect each HTML snippet before time runs out! Decide whether the code is
+                        <strong>Valid HTML</strong> or <strong>Has an Error</strong> across WebLearn's HTML lessons.
+                    </p>
+                </div>
+
+                <div class="rules-grid">
+                    <div class="rule-box">
+                        <div class="rule-icon hearts"><i class="fa-solid fa-heart"></i></div>
+                        <div>
+                            <h3>3 Hearts</h3>
+                            <p>Wrong answers or running out of time cost 1 heart.</p>
+                        </div>
+                    </div>
+                    <div class="rule-box">
+                        <div class="rule-icon timer"><i class="fa-solid fa-stopwatch"></i></div>
+                        <div>
+                            <h3>30s Per Round</h3>
+                            <p>Spot syntax bugs quickly for speed bonus points.</p>
+                        </div>
+                    </div>
+                    <div class="rule-box">
+                        <div class="rule-icon streak"><i class="fa-solid fa-fire"></i></div>
+                        <div>
+                            <h3>Streak Multiplier</h3>
+                            <p>Build consecutive streaks to multiply your score up to 3x!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="filter-section">
+                    <span class="filter-label">Choose Topic Category</span>
+                    <div class="category-pills" id="categoryPills">
+                        <button type="button" class="cat-pill active" data-category="all">All Topics (28)</button>
+                        <button type="button" class="cat-pill" data-category="tags">Tags &amp; Structure</button>
+                        <button type="button" class="cat-pill" data-category="attributes">Attributes &amp; Links</button>
+                        <button type="button" class="cat-pill" data-category="media-forms">Media &amp; Forms</button>
+                        <button type="button" class="cat-pill" data-category="class-id">Class &amp; Id</button>
+                    </div>
+                </div>
+
+                <div class="start-cta-wrap">
+                    <button type="button" id="startGameBtn" class="btn-primary-game">
+                        <i class="fa-solid fa-play"></i> Start Challenge
+                    </button>
+                </div>
+            </section>
+
+            <!-- SCREEN 2: ACTIVE GAMEPLAY -->
+            <section id="playScreen" class="screen">
+                <div class="hud-bar">
+                    <div class="hud-left">
+                        <div class="hearts-row" id="heartsDisplay" aria-label="3 hearts remaining"></div>
+                        <span class="hud-pill" id="roundCounter">Round 1 / 12</span>
+                    </div>
+                    <div class="hud-right">
+                        <span class="hud-pill streak-pill" id="streakDisplay">
+                            <i class="fa-solid fa-fire"></i> Streak: 0 (1x)
+                        </span>
+                        <span class="hud-pill" id="scoreDisplay">Score: 0</span>
+                        <a href="memory-game.html" class="btn-exit-game">
+                            <i class="fa-solid fa-repeat"></i> retry
+                        </a>
+                    </div>
+                </div>
+
+                <div class="timer-wrapper">
+                    <div class="timer-meta">
+                        <span><i class="fa-regular fa-clock"></i> Time Remaining</span>
+                        <span class="timer-seconds" id="timerText">30.0s</span>
+                    </div>
+                    <div class="timer-track">
+                        <div class="timer-fill" id="timerFill"></div>
+                    </div>
+                </div>
+
+                <div class="topic-tag-row">
+                    <span class="snippet-topic-badge" id="snippetTopicBadge">Topic 1: HTML Elements</span>
+                    <span class="snippet-prompt">Is this HTML valid or does it contain a bug?</span>
+                </div>
+
+                <div class="code-editor-box">
+                    <div class="code-window-top">
+                        <div class="window-dots">
+                            <span class="dot-red"></span>
+                            <span class="dot-yellow"></span>
+                            <span class="dot-green"></span>
+                        </div>
+                        <span class="file-tab-name">index.html</span>
+                    </div>
+                    <div class="code-content" id="codeSnippetDisplay"></div>
+                </div>
+
+                <div class="decision-grid">
+                    <button type="button" id="btnValid" class="btn-choice btn-valid">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>Valid HTML</span>
+                        <span class="kbd-hint">V</span>
+                    </button>
+                    <button type="button" id="btnError" class="btn-choice btn-error">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <span>Has an Error</span>
+                        <span class="kbd-hint">E</span>
+                    </button>
+                </div>
+
+                <div class="feedback-panel" id="feedbackPanel">
+                    <div class="feedback-header">
+                        <span id="feedbackTitle">Correct!</span>
+                        <span id="feedbackPoints">+100 pts</span>
+                    </div>
+                    <p class="feedback-explanation" id="feedbackExplanation"></p>
+                    <code class="feedback-fix-code" id="feedbackFixCode" style="display: none;"></code>
+                    <button type="button" id="nextRoundBtn" class="btn-next-round">
+                        <span>Next Snippet</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- SCREEN 3: GAME OVER / SUMMARY -->
+            <section id="summaryScreen" class="screen">
+                <div class="summary-top">
+                    <span class="game-badge" id="summaryBadge">CHALLENGE COMPLETE</span>
+                    <div id="newRecordBanner" class="new-record-banner" style="display: none;">
+                        <i class="fa-solid fa-crown"></i> New High Score!
+                    </div>
+                    <h2 id="summaryHeadline">Great Job, Coder!</h2>
+                    <p id="summarySubtext" style="color: var(--text-muted); font-size: 14.5px;"></p>
+                </div>
+
+                <div class="stats-summary-grid">
+                    <div class="stat-tile">
+                        <div class="val" id="finalScoreVal">0</div>
+                        <div class="lbl">Final Score</div>
+                    </div>
+                    <div class="stat-tile">
+                        <div class="val" id="finalAccuracyVal">0%</div>
+                        <div class="lbl">Accuracy</div>
+                    </div>
+                    <div class="stat-tile">
+                        <div class="val" id="finalBestStreakVal">0</div>
+                        <div class="lbl">Best Streak</div>
+                    </div>
+                </div>
+
+                <div class="missed-section" id="missedSection">
+                    <h3><i class="fa-solid fa-magnifying-glass"></i> Review Missed Snippets</h3>
+                    <div class="missed-list" id="missedList"></div>
+                </div>
+
+                <div class="summary-actions">
+                    <button type="button" id="playAgainBtn" class="btn-primary-game">
+                        <i class="fa-solid fa-rotate-right"></i> Play Again
+                    </button>
+                    <button type="button" id="changeTopicBtn" class="btn-secondary-game">
+                        <i class="fa-solid fa-layer-group"></i> Change Category
+                    </button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="memory-game.js"></script>
+    
+</body>
+</html>
